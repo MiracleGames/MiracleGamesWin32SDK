@@ -22,3 +22,6 @@
 /src/Samples/CSharpApp/obj/Debug
 /src/Samples/packages/nlohmann.json.3.12.0
 /src/XboxSamples/CppApp/x64
+/src/XboxSamples/.vs/XboxSamples
+/src/XboxSamples/x64/Debug
+/src/XboxSamples/packages/nlohmann.json.3.12.0
