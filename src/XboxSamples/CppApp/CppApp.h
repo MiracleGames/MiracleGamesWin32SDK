@@ -19,6 +19,7 @@ typedef void(WINAPI* PushUriEvent)(CallbackDelegate onPushUri); // Uri required 
 typedef void(WINAPI* AntiAddictionCloseGameEvent)(CallbackDelegate onAntiAddictionCloseGame); 
 
 typedef void(WINAPI* OpenMgLogin)();// dll Login function
+typedef int(WINAPI* GetUserAgeGroup)(); 
 typedef void(WINAPI* LoginCompleteEvent)(CallbackDelegate onLoginCompleted); // Login complete callback, returns "0,userId=xxx,userName=xxx,userToken=xxx"
 typedef bool(WINAPI* IsOpenMgBubble)();
 typedef void(WINAPI* OpenMgBubble)();
@@ -49,6 +50,7 @@ typedef void(WINAPI* ShowRatingReviewEvents)(CallbackDelegate onShowRatingReview
 // SDK ²Ù×÷º¯ÊýÉùÃ÷  
 void setupAsync(HINSTANCE hdll);
 void openMgLogin();
+void getUserAgeGroup();
 bool isOpenMgBubble(HINSTANCE hdll);
 void openMgBubble(HINSTANCE hdll);
 void openMgStore(int isOnlyMsPay);
@@ -101,3 +103,4 @@ void onSaveCloudDataEvent(char* s);
 #define ID_BTN_SAVECLOUDDATA      222
 #define ID_BTN_CHECKRATE          223
 #define ID_BTN_SHOWRATE           224
+#define ID_BTN_USERAGEGROUP       225

@@ -205,8 +205,10 @@ void CreateControls(HWND hWnd) {
 
     CreateWindowW(L"STATIC", L"4.Check Privilege", WS_VISIBLE | WS_CHILD | SS_LEFT,
         10, y += 40, width, 20, hWnd, NULL, hInst, NULL);
+    CreateWindowW(L"BUTTON", L"4.1.User AgeGroup", WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
+        x2, y, width, 30, hWnd, (HMENU)ID_BTN_USERAGEGROUP, hInst, NULL);
     CreateWindowW(L"BUTTON", L"Multiplayer", WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
-        10, y += 25, width, 30, hWnd, (HMENU)ID_BTN_MULTIPLAYER, hInst, NULL);
+        10, y += 35, width, 30, hWnd, (HMENU)ID_BTN_MULTIPLAYER, hInst, NULL);
     CreateWindowW(L"BUTTON", L"Resolve Privilege", WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
         x2, y, width2, 30, hWnd, (HMENU)ID_BTN_RESOLVEMULTIPLAYER, hInst, NULL);
     CreateWindowW(L"BUTTON", L"CrossPlay", WS_VISIBLE | WS_CHILD | BS_DEFPUSHBUTTON,
@@ -333,7 +335,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             case ID_BTN_SETACHIEVEMENT:
                 updateAchievement();
                 break;
-
+            case ID_BTN_USERAGEGROUP:
+                getUserAgeGroup();
+                break;
             // Multiplayer=254£¬CrossPlay=185£¬Communications=252£¬UserGeneratedContent=247£¬SocialNetworkSharing=220£¬Sessions=189
             case ID_BTN_MULTIPLAYER:
                 checkUserPrivilege(254);
@@ -630,6 +634,18 @@ void onPaymentCompleteEvent(char* s) {
 #pragma endregion
 
 #pragma region  //5.Privilege
+void getUserAgeGroup() {
+    try
+    {
+        auto func = (GetUserAgeGroup)GetProcAddress(g_hDLL, "GetUserAgeGroup");
+        int result = func();
+        AppendLog(L"GetUserAgeGroup: %d", result);
+    }
+    catch (...)
+    {
+    }
+}
+
 void checkUserPrivilege(int privilege) {
     try
     {
