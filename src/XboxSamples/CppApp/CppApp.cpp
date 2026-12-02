@@ -174,8 +174,8 @@ void AppendLogUtf8(const char* utf8) {
 const char* YourAppKey = "8647026706";
 const char* MgGoodsKey = "952D6F5C23C9065";                        //MG商品标识
 const char* MgCallbackId = "14df40e9-f566-11ed-8b41-263ab2cdee42"; //支付回调Id
-const char* XboxStoreId = "9PBRPPVBD4QR";
-const char* XboxProductScid = "00000000-0000-0000-0000-00006c54c86e";
+const char* XboxStoreId = "9N2TK2DRMNQ0";
+const char* XboxProductScid = "00000000-0000-0000-0000-0000771f4052";
 #pragma endregion
 
 
